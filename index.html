@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speak English with Confidence</title>
+<style>
+:root{--navy:#14233b;--blue:#315ee7;--pale:#eef3ff;--ink:#172033;--muted:#687386;--line:#e5e9f1;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif;line-height:1.55}
+header{background:var(--navy);color:white;padding:22px max(20px,calc((100% - 1080px)/2))}
+.brand{font-weight:800;font-size:22px;letter-spacing:.2px}.tag{color:#d7e0f3;font-size:14px;margin-top:3px}
+main{max-width:1080px;margin:26px auto;padding:0 18px}.hero{background:linear-gradient(120deg,#172944,#315ee7);color:white;border-radius:22px;padding:28px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hero h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 10px}.hero p{margin:0;color:#e6edff;max-width:570px}.pill{display:inline-block;background:#ffffff20;border:1px solid #ffffff50;padding:6px 11px;border-radius:99px;font-size:12px;margin-bottom:12px}
+button{border:0;border-radius:11px;padding:11px 16px;background:var(--blue);color:white;font-weight:700;cursor:pointer;font-size:14px}button.secondary{background:#edf1fa;color:var(--navy)}button:focus,input:focus{outline:3px solid #a9bbff;outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px}.stat strong{display:block;font-size:24px;color:var(--navy)}.stat span,.muted{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.card{margin-bottom:16px}.card h2{font-size:19px;margin:0 0 12px}.section-label{color:var(--blue);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.7px}
+.phrase{padding:13px 0;border-bottom:1px solid var(--line)}.phrase:last-child{border:0}.english{font-weight:700;font-size:17px}.marathi{color:var(--muted);font-size:14px}.tip{background:var(--pale);padding:12px 14px;border-radius:12px;margin-top:12px;font-size:14px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin:8px 0 12px}.answer{background:#f2f5fa;padding:12px;border-radius:11px;margin:10px 0;display:none}.progress{height:9px;background:#e9edf5;border-radius:20px;overflow:hidden;margin:10px 0}.progress div{height:100%;width:0;background:var(--green);transition:width .2s}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding:22px}.stats .stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header><div class="brand">Speak English with Confidence</div><div class="tag">मराठीतून शिका • रोज १५ मिनिटे सराव करा • आत्मविश्वासाने बोला</div></header>
+<main>
+<section class="hero">
+ <div><span class="pill">तुमचा Personal English Learning Space</span><h1>आजपासून इंग्रजी बोलण्याचा आत्मविश्वास वाढवा.</h1><p>लहान धडे, रोजची वाक्ये आणि ऑफिसमधील संभाषणाचा सराव. चुका होणे हा शिकण्याचाच भाग आहे.</p></div>
+ <button onclick="document.getElementById('lesson').scrollIntoView({behavior:'smooth'})">आजचा धडा सुरू करा</button>
+</section>
+<section class="stats">
+ <div class="stat"><strong id="days">0</strong><span>पूर्ण केलेले दिवस</span></div>
+ <div class="stat"><strong>15 मिनिटे</strong><span>दररोजचा अभ्यास</span></div>
+ <div class="stat"><strong id="streak">0</strong><span>आजचा सराव</span></div>
+</section>
+<div class="layout">
+ <div>
+  <section class="card" id="lesson">
+   <div class="section-label">Day 1 • Beginner</div><h2>Self Introduction & Office English</h2>
+   <p class="muted">प्रत्येक वाक्य मोठ्याने ३ वेळा बोला.</p>
+   <div class="phrase"><div class="english">Hello, my name is Harsh.</div><div class="marathi">नमस्कार, माझे नाव हर्ष आहे.</div></div>
+   <div class="phrase"><div class="english">I work in logistics.</div><div class="marathi">मी लॉजिस्टिक्स क्षेत्रात काम करतो.</div></div>
+   <div class="phrase"><div class="english">I work for a company in the US.</div><div class="marathi">मी अमेरिकेतील एका कंपनीसाठी काम करतो.</div></div>
+   <div class="phrase"><div class="english">I will check and update you.</div><div class="marathi">मी तपासून तुम्हाला माहिती देतो.</div></div>
+   <div class="phrase"><div class="english">Could you please repeat that?</div><div class="marathi">कृपया तुम्ही ते पुन्हा सांगू शकता का?</div></div>
+   <div class="tip"><b>आजची छोटी टीप:</b> रोजच्या नोकरीबद्दल बोलताना “I work…” वापरा. एखादे काम आत्ता सुरू आहे हे सांगताना “I am working…” वापरा.</div>
+   <p><button onclick="markComplete()">आजचा धडा पूर्ण केला</button></p>
+  </section>
+  <section class="card">
+   <div class="section-label">Speaking Practice</div><h2>तुमचे उत्तर लिहा</h2>
+   <p><b>Question:</b> Which company do you work for?</p>
+   <p class="muted">इंग्रजीत उत्तर लिहा. सुरुवातीला छोटे वाक्य पुरेसे आहे.</p>
+   <input id="response" type="text" placeholder="I work for...">
+   <button onclick="showFeedback()">माझे उत्तर तपासा</button>
+   <div class="answer" id="feedback">छान प्रयत्न! उत्तर मोठ्याने वाचा. उदाहरण: “I work for a logistics company.” अधिक चांगल्या दुरुस्तीसाठी तुमचे उत्तर ChatGPT मध्ये शेअर करा.</div>
+  </section>
+ </div>
+ <aside>
+  <section class="card">
+   <div class="section-label">Daily Routine</div><h2>तुमची १५ मिनिटांची योजना</h2>
+   <p>३ मिनिटे: कालची वाक्ये आठवा</p><p>७ मिनिटे: इंग्रजीत संभाषण करा</p><p>३ मिनिटे: चुका समजून घ्या</p><p>२ मिनिटे: योग्य वाक्ये पुन्हा बोला</p>
+  </section>
+  <section class="card">
+   <div class="section-label">Weekly Roadmap</div><h2>पहिला आठवडा</h2>
+   <p>Day 1: Self Introduction</p><p>Day 2: Greetings & Small Talk</p><p>Day 3: Daily Work</p><p>Day 4: Asking Questions</p><p>Day 5: Phone Conversations</p><p>Day 6: Office Updates</p><p>Day 7: Revision & Speaking Test</p>
+  </section>
+  <section class="card">
+   <div class="section-label">तुमचे ध्येय</div><h2>लक्षात ठेवा</h2>
+   <p>Perfect English बोलणे हे पहिले ध्येय नाही. दररोज थोडे अधिक स्पष्ट आणि आत्मविश्वासाने बोलणे हे ध्येय आहे.</p>
+  </section>
+ </aside>
+</div>
+</main>
+<footer>Speak English with Confidence • Personal learning version 1.0</footer>
+<script>
+function getDays(){try{return JSON.parse(localStorage.getItem('englishDays')||'[]')}catch(e){return []}}
+function render(){const a=getDays();document.getElementById('days').textContent=a.length;const today=new Date().toISOString().slice(0,10);document.getElementById('streak').textContent=a.includes(today)?'पूर्ण':'बाकी'}
+function markComplete(){const a=getDays(),today=new Date().toISOString().slice(0,10);if(!a.includes(today)){a.push(today);localStorage.setItem('englishDays',JSON.stringify(a))}render();alert('छान! आजचा धडा पूर्ण झाला. उद्या पुन्हा सराव करूया.')}
+function showFeedback(){const v=document.getElementById('response').value.trim();if(!v){alert('आधी तुमचे उत्तर लिहा.');return}document.getElementById('feedback').style.display='block'}
+render();
+</script>
+</body>
+</html>
