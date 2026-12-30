@@ -45,6 +45,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
    <div class="tip"><b>आजची छोटी टीप:</b> रोजच्या नोकरीबद्दल बोलताना “I work…” वापरा. एखादे काम आत्ता सुरू आहे हे सांगताना “I am working…” वापरा.</div>
    <p><button onclick="markComplete()">आजचा धडा पूर्ण केला</button></p>
   </section>
+  <section class="card" id="ai-teacher">
+   <div class="section-label">AI English Teacher</div><h2>AI शिक्षकासोबत इंग्रजीचा सराव</h2>
+   <p>मोफत सुरुवातीसाठी ChatGPT मध्ये वैयक्तिक English Teacher उघडा. Voice सरावासाठी ChatGPT उघडल्यानंतर Voice चिन्ह वापरा.</p>
+   <button onclick="window.open('https://chatgpt.com/','_blank','noopener')">ChatGPT AI Teacher सुरू करा</button>
+   <button class="secondary" onclick="copyTeacherPrompt()">Teacher Prompt कॉपी करा</button>
+   <div class="tip">ChatGPT मध्ये हा Prompt पेस्ट करा. नंतर Voice Mode सुरू करून बोलण्याचा सराव करा.</div>
+  </section>
   <section class="card">
    <div class="section-label">Speaking Practice</div><h2>तुमचे उत्तर लिहा</h2>
    <p><b>Question:</b> Which company do you work for?</p>
@@ -70,12 +77,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  </aside>
 </div>
 </main>
-<footer>Speak English with Confidence • Personal learning version 1.0</footer>
+<footer>Speak English with Confidence • Personal learning version 1.1</footer>
 <script>
 function getDays(){try{return JSON.parse(localStorage.getItem('englishDays')||'[]')}catch(e){return []}}
 function render(){const a=getDays();document.getElementById('days').textContent=a.length;const today=new Date().toISOString().slice(0,10);document.getElementById('streak').textContent=a.includes(today)?'पूर्ण':'बाकी'}
 function markComplete(){const a=getDays(),today=new Date().toISOString().slice(0,10);if(!a.includes(today)){a.push(today);localStorage.setItem('englishDays',JSON.stringify(a))}render();alert('छान! आजचा धडा पूर्ण झाला. उद्या पुन्हा सराव करूया.')}
 function showFeedback(){const v=document.getElementById('response').value.trim();if(!v){alert('आधी तुमचे उत्तर लिहा.');return}document.getElementById('feedback').style.display='block'}
+function copyTeacherPrompt(){const prompt=`Act as my personal English speaking teacher. My name is Harsh. My native language is Marathi. My level is beginner. I understand basic English but struggle to form sentences. My goal is to speak confidently at my logistics office with American colleagues. Teach me for 15 minutes a day. Speak slowly in simple English. Ask only one question at a time and wait for my answer. Correct my sentence naturally, explain the mistake in simple Marathi, and ask me to repeat the corrected sentence. Use realistic office conversations. Be patient and encouraging. Start with Day 1: Self Introduction. Begin by asking: How are you today? What kind of work do you do?`;
+ if(navigator.clipboard && window.isSecureContext){navigator.clipboard.writeText(prompt).then(()=>alert('Teacher Prompt कॉपी झाला. ChatGPT मध्ये पेस्ट कर.')).catch(()=>promptFallback(prompt));}else{promptFallback(prompt)}
+}
+function promptFallback(prompt){window.prompt('हा Prompt कॉपी करा:',prompt)}
 render();
 </script>
 </body>
